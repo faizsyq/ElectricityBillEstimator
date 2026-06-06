@@ -1,0 +1,24 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:gravity="center_horizontal">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Ahmad Faiz Syauqi Bin Mohd Fauzi" android:textSize="20sp" android:textStyle="bold" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Student ID: 2024776641" android:textSize="16sp" />
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="ICT602: Mobile Technology and Development" android:textSize="16sp" />
+
+    <TextView android:id="@+id/tvGithub" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Click Here for GitHub Repo" android:textColor="#0000EE" android:layout_marginTop="20dp" android:clickable="true"/>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Instructions:\n1. Select Month and enter units (1-1000).\n2. Adjust rebate.\n3. Click Calculate.\n4. Click Save Result to store in database.\n5. Use View History to see past records."
+        android:layout_marginTop="30dp"/>
+
+</LinearLayout>

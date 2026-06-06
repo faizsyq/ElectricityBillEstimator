@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sage_primary">#9CAF88</color>
+    <color name="sage_primary_dark">#7A8A69</color>
+    <color name="sage_accent">#D4E0C7</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>
