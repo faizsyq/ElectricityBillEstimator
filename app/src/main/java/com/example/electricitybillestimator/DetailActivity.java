@@ -52,7 +52,6 @@ public class DetailActivity extends AppCompatActivity {
         // Query the database for the row matching the selectedId
         Cursor cursor = myDb.getDataById(selectedId);
 
-        // Move the cursor to the first (and only) result
         if (cursor.moveToFirst()) {
             // Populate the TextViews with the data from the database columns
             tvMonth.setText("Month: " + cursor.getString(1));
@@ -64,7 +63,6 @@ public class DetailActivity extends AppCompatActivity {
             tvFinal.setText("Final Cost: RM " + String.format("%.2f", cursor.getDouble(5)));
         }
 
-        // Close the cursor to free up memory
         cursor.close();
     }
 }

@@ -19,13 +19,12 @@ public class AboutActivity extends AppCompatActivity {
         // Listen for when the user taps on the GitHub text
         tvGithub.setOnClickListener(v -> {
 
-            // IMPORTANT: Replace this with the actual URL to your assignment repository
             String url = "https://github.com/faizsyq/ElectricityBillEstimator";
 
-            // Create an Implicit Intent. ACTION_VIEW tells Android we want to view something.
+            // Create an Implicit Intent. ACTION_VIEW tells Android user wants to view something.
             Intent intent = new Intent(Intent.ACTION_VIEW);
 
-            // Give the Intent the web address we want to open
+            // Give the Intent the web address user wants to open
             intent.setData(Uri.parse(url));
 
             // Launch the intent (This will open Chrome or the device's default web browser)

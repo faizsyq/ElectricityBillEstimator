@@ -23,14 +23,13 @@ public class HistoryActivity extends AppCompatActivity {
         // Initialize the database helper
         myDb = new DatabaseHelper(this);
 
-        // Connect to the ListView in your XML
+        // Connect to the ListView in XML
         listView = findViewById(R.id.listView);
 
-        // Initialize the lists that will hold our data
+        // Initialize the lists that will hold the data
         listItem = new ArrayList<>();
         listIds = new ArrayList<>();
 
-        // (viewData() was removed from here and moved to onResume)
 
         // Listen for user clicks on any item in the list
         listView.setOnItemClickListener((parent, view, position, id) -> {
@@ -45,13 +44,12 @@ public class HistoryActivity extends AppCompatActivity {
         });
     }
 
-    // --- NEW METHOD ADDED HERE ---
     // onResume automatically runs every time you return to this screen from DetailActivity
     @Override
     protected void onResume() {
         super.onResume();
 
-        // Clear the old lists so we don't duplicate data
+        // Clear the old lists so user don't duplicate data
         listItem.clear();
         listIds.clear();
 
@@ -63,7 +61,7 @@ public class HistoryActivity extends AppCompatActivity {
         // Request all data from the database
         Cursor cursor = myDb.getAllData();
 
-        // If the database is empty, we MUST still set an empty adapter to clear the screen
+        // If the database is empty, user must still set an empty adapter to clear the screen
         if (cursor.getCount() == 0) {
             ArrayAdapter<String> emptyAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, listItem);
             listView.setAdapter(emptyAdapter);
