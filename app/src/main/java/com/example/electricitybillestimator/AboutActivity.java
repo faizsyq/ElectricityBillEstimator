@@ -20,7 +20,7 @@ public class AboutActivity extends AppCompatActivity {
         tvGithub.setOnClickListener(v -> {
 
             // IMPORTANT: Replace this with the actual URL to your assignment repository
-            String url = "https://github.com/your-username/your-repo";
+            String url = "https://github.com/faizsyq/ElectricityBillEstimator";
 
             // Create an Implicit Intent. ACTION_VIEW tells Android we want to view something.
             Intent intent = new Intent(Intent.ACTION_VIEW);

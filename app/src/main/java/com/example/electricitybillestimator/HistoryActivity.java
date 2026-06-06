@@ -30,8 +30,7 @@ public class HistoryActivity extends AppCompatActivity {
         listItem = new ArrayList<>();
         listIds = new ArrayList<>();
 
-        // Fetch and display the data
-        viewData();
+        // (viewData() was removed from here and moved to onResume)
 
         // Listen for user clicks on any item in the list
         listView.setOnItemClickListener((parent, view, position, id) -> {
@@ -46,12 +45,28 @@ public class HistoryActivity extends AppCompatActivity {
         });
     }
 
+    // --- NEW METHOD ADDED HERE ---
+    // onResume automatically runs every time you return to this screen from DetailActivity
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        // Clear the old lists so we don't duplicate data
+        listItem.clear();
+        listIds.clear();
+
+        // Fetch and display the fresh data
+        viewData();
+    }
+
     private void viewData() {
         // Request all data from the database
         Cursor cursor = myDb.getAllData();
 
-        // If the database is empty, exit the method
+        // If the database is empty, we MUST still set an empty adapter to clear the screen
         if (cursor.getCount() == 0) {
+            ArrayAdapter<String> emptyAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, listItem);
+            listView.setAdapter(emptyAdapter);
             return;
         }
 
